@@ -1,0 +1,89 @@
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { Button } from "./ui/button";
+import { GAME_TYPES } from "../constants/gameTypes";
+
+interface Props {
+  betAmount: string;
+  coefficient: string;
+  gameType: string;
+  onChange: (field: string, value: string) => void;
+  onSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
+}
+
+export const BetForm = ({
+  betAmount,
+  coefficient,
+  gameType,
+  onChange,
+  onSubmit,
+}: Props) => {
+  return (
+    <form
+      onSubmit={onSubmit}
+      className="h-5/12 border-4 rounded-2xl p-6 flex flex-col justify-between"
+    >
+      {/* Сума ставки */}
+      <div>
+        <Label className="mb-3">Сума ставки</Label>
+        <Input
+          required
+          name="betAmount"
+          type="number"
+          value={betAmount}
+          onChange={(e) => onChange("betAmount", e.target.value)}
+        />
+      </div>
+
+      {/* Коефіцієнт */}
+      <div>
+        <Label className="mb-3">Коефіцієнт</Label>
+        <Input
+          required
+          name="coefficient"
+          type="number"
+          step="0.01"
+          value={coefficient}
+          onChange={(e) => onChange("coefficient", e.target.value)}
+        />
+      </div>
+
+      {/* Тип гри */}
+      <div>
+        <Label className="mb-3">Тип гри</Label>
+
+        <Select
+          required
+          value={gameType}
+          onValueChange={(value) => onChange("gameType", value)}
+        >
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Select game type" />
+          </SelectTrigger>
+
+          <SelectContent>
+            {GAME_TYPES.map((game) => (
+              <SelectItem key={game.value} value={game.value}>
+                {game.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <Button
+        type="submit"
+        disabled={!betAmount || !coefficient || !gameType}
+        className="mt-4"
+      >
+        Place Bet
+      </Button>
+    </form>
+  );
+};
