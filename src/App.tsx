@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import "./App.css";
 import { BetForm } from "./components/BetForm";
 
@@ -24,6 +24,15 @@ function App() {
     console.log("Form Data:", formData);
   };
 
+  const result = useMemo(() => {
+    const amount = parseFloat(formData.betAmount);
+    const coeff = parseFloat(formData.coefficient);
+    if (isNaN(amount) || isNaN(coeff) || amount <= 0 || coeff < 1.01)
+      return null;
+    const win = amount * coeff;
+    return { win, profit: win - amount };
+  }, [formData.betAmount, formData.coefficient]);
+
   return (
     <main className="flex justify-center items-center h-screen">
       <BetForm
@@ -33,6 +42,13 @@ function App() {
         onChange={handleChange}
         onSubmit={handleSubmit}
       />
+
+      {result && (
+        <div>
+          <p>Виграш: {result.win.toFixed(2)}</p>
+          <p>Прибуток: {result.profit.toFixed(2)}</p>
+        </div>
+      )}
     </main>
   );
 }
