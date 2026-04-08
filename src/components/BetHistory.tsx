@@ -1,5 +1,6 @@
 import type { BetType } from "@/types/BetType";
 import { Button } from "./ui/button";
+import { BetHistoryItem } from "./BetHistoryItem";
 
 interface BetHistoryProps {
   history: BetType[];
@@ -16,13 +17,7 @@ export const BetHistory = ({ history, onClear }: BetHistoryProps) => {
             <Button onClick={onClear}>Очистити</Button>
           </div>
           {history.map((bet) => (
-            <div key={bet.id} className="border-t mt-2 pt-2">
-              <p>Гра: {bet.gameType}</p>
-              <p>Сума: {bet.amount}</p>
-              <p>Коефіцієнт: {bet.coefficient}</p>
-              <p>Виграш: {bet.potentialWin.toFixed(2)}</p>
-              <p>Прибуток: {bet.profit.toFixed(2)}</p>
-            </div>
+            <BetHistoryItem key={bet.id} bet={bet} />
           ))}
         </>
       ) : (
