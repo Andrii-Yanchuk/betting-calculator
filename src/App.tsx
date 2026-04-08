@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import "./App.css";
 import { BetForm } from "./components/BetForm";
 import type { ErrorType } from "./types/ErrorType";
+import { BetResult } from "./components/BetResult";
 
 function App() {
   const [formData, setFormData] = useState({
@@ -61,7 +62,7 @@ function App() {
   };
 
   return (
-    <main className="flex justify-center items-center h-screen">
+    <main className="flex justify-center items-center h-screen gap-6">
       <BetForm
         betAmount={formData.betAmount}
         coefficient={formData.coefficient}
@@ -71,12 +72,7 @@ function App() {
         errors={errors}
       />
 
-      {result && (
-        <div>
-          <p>Виграш: {result.win.toFixed(2)}</p>
-          <p>Прибуток: {result.profit.toFixed(2)}</p>
-        </div>
-      )}
+      <BetResult result={result} gameType={formData.gameType} />
     </main>
   );
 }
