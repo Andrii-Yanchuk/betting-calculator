@@ -1,7 +1,8 @@
 import { GAME_TYPES } from "@/constants/gameTypes";
+import type { BetCalculation } from "@/hooks/useBetCalculator";
 
 type Props = {
-  result: { win: number; profit: number } | null;
+  result: BetCalculation | null;
   gameType?: string;
 };
 

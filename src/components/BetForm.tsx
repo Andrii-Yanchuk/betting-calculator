@@ -9,24 +9,17 @@ import {
 } from "./ui/select";
 import { Button } from "./ui/button";
 import { GAME_TYPES } from "../constants/gameTypes";
+import type { BetFormData } from "@/types/BetFormData";
+import type { ErrorType } from "@/types/ErrorType";
 
 interface Props {
-  betAmount: string;
-  coefficient: string;
-  gameType: string;
-  onChange: (field: string, value: string) => void;
-  onSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
-  errors?: Record<string, string>;
+  formData: BetFormData;
+  onChange: (field: keyof BetFormData, value: string) => void;
+  onSubmit: (e: React.SubmitEvent) => void;
+  errors?: ErrorType;
 }
 
-export const BetForm = ({
-  betAmount,
-  coefficient,
-  gameType,
-  onChange,
-  onSubmit,
-  errors,
-}: Props) => {
+export const BetForm = ({ formData, onChange, onSubmit, errors }: Props) => {
   return (
     <form
       onSubmit={onSubmit}
@@ -38,7 +31,7 @@ export const BetForm = ({
         <Input
           name="betAmount"
           type="number"
-          value={betAmount}
+          value={formData.betAmount}
           onChange={(e) => onChange("betAmount", e.target.value)}
         />
 
@@ -54,7 +47,7 @@ export const BetForm = ({
           name="coefficient"
           type="number"
           step="0.01"
-          value={coefficient}
+          value={formData.coefficient}
           onChange={(e) => onChange("coefficient", e.target.value)}
         />
 
@@ -69,7 +62,7 @@ export const BetForm = ({
 
         <Select
           required
-          value={gameType}
+          value={formData.gameType}
           onValueChange={(value) => onChange("gameType", value)}
         >
           <SelectTrigger className="w-full">
