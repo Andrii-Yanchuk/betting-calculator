@@ -16,6 +16,7 @@ interface Props {
   gameType: string;
   onChange: (field: string, value: string) => void;
   onSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
+  errors?: Record<string, string>;
 }
 
 export const BetForm = ({
@@ -24,6 +25,7 @@ export const BetForm = ({
   gameType,
   onChange,
   onSubmit,
+  errors,
 }: Props) => {
   return (
     <form
@@ -34,25 +36,31 @@ export const BetForm = ({
       <div>
         <Label className="mb-3">Сума ставки</Label>
         <Input
-          required
           name="betAmount"
           type="number"
           value={betAmount}
           onChange={(e) => onChange("betAmount", e.target.value)}
         />
+
+        {errors?.betAmount && (
+          <p className="text-red-500 text-sm mt-1">{errors.betAmount}</p>
+        )}
       </div>
 
       {/* Коефіцієнт */}
       <div>
         <Label className="mb-3">Коефіцієнт</Label>
         <Input
-          required
           name="coefficient"
           type="number"
           step="0.01"
           value={coefficient}
           onChange={(e) => onChange("coefficient", e.target.value)}
         />
+
+        {errors?.coefficient && (
+          <p className="text-red-500 text-sm mt-1">{errors.coefficient}</p>
+        )}
       </div>
 
       {/* Тип гри */}
@@ -76,12 +84,12 @@ export const BetForm = ({
             ))}
           </SelectContent>
         </Select>
+
+        {errors?.gameType && (
+          <p className="text-red-500 text-sm mt-1">{errors.gameType}</p>
+        )}
       </div>
-      <Button
-        type="submit"
-        disabled={!betAmount || !coefficient || !gameType}
-        className="mt-4"
-      >
+      <Button type="submit" className="mt-4">
         Place Bet
       </Button>
     </form>
