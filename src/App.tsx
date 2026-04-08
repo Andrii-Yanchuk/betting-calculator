@@ -1,8 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import { BetForm } from "./components/BetForm";
 import type { ErrorType } from "./types/ErrorType";
 import { BetResult } from "./components/BetResult";
+import { BetHistory } from "./components/BetHistory";
+import type { BetType } from "./types/BetType";
 
 function App() {
   const [formData, setFormData] = useState({
@@ -11,6 +13,10 @@ function App() {
     gameType: "",
   });
   const [errors, setErrors] = useState<ErrorType>({});
+  const [history, setHistory] = useState<BetType[]>(() => {
+    const saved = localStorage.getItem("betHistory");
+    return saved ? JSON.parse(saved) : [];
+  });
 
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -27,15 +33,34 @@ function App() {
     const isValid = validate();
     if (!isValid) return;
 
-    console.log("Form Data:", formData);
+    const amount = parseFloat(formData.betAmount);
+    const coefficient = parseFloat(formData.coefficient);
+
+    const potentialWin = amount * coefficient;
+
+    const bet: BetType = {
+      // eslint-disable-next-line react-hooks/purity
+      id: Date.now(),
+      date: new Date().toLocaleString(),
+      amount,
+      coefficient,
+      gameType: formData.gameType,
+      potentialWin,
+      profit: potentialWin - amount,
+    };
+
+    addToHistory(bet);
   };
 
   const result = useMemo(() => {
     const amount = parseFloat(formData.betAmount);
     const coeff = parseFloat(formData.coefficient);
+
     if (isNaN(amount) || isNaN(coeff) || amount <= 0 || coeff < 1.01)
       return null;
+
     const win = amount * coeff;
+
     return { win, profit: win - amount };
   }, [formData.betAmount, formData.coefficient]);
 
@@ -61,6 +86,20 @@ function App() {
     return Object.keys(newErrors).length === 0;
   };
 
+  useEffect(() => {
+    localStorage.setItem("betHistory", JSON.stringify(history));
+  }, [history]);
+
+  // Додавання ставки (FIFO — максимум 5)
+  const addToHistory = (bet: BetType) => {
+    setHistory((prev) => [bet, ...prev].slice(0, 5));
+  };
+
+  // Очищення
+  const clearHistory = () => {
+    setHistory([]);
+  };
+
   return (
     <main className="flex justify-center items-center h-screen gap-6">
       <BetForm
@@ -73,6 +112,7 @@ function App() {
       />
 
       <BetResult result={result} gameType={formData.gameType} />
+      <BetHistory history={history} onClear={clearHistory} />
     </main>
   );
 }
