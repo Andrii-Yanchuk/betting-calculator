@@ -23,12 +23,13 @@ export const BetForm = ({ formData, onChange, onSubmit, errors }: Props) => {
   return (
     <form
       onSubmit={onSubmit}
-      className="h-5/12 border-4 rounded-2xl p-6 flex flex-col justify-between"
+      className="border-4 rounded-2xl p-6 flex flex-col justify-between"
     >
       {/* Сума ставки */}
       <div>
         <Label className="mb-3">Сума ставки</Label>
         <Input
+          className="mb-3"
           name="betAmount"
           type="number"
           value={formData.betAmount}
@@ -44,6 +45,7 @@ export const BetForm = ({ formData, onChange, onSubmit, errors }: Props) => {
       <div>
         <Label className="mb-3">Коефіцієнт</Label>
         <Input
+          className="mb-3"
           name="coefficient"
           type="number"
           step="0.01"
