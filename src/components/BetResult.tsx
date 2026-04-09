@@ -7,19 +7,18 @@ type Props = {
 };
 
 export function BetResult({ result, gameType }: Props) {
-  const game =
-    GAME_TYPES.find((g) => g.value === gameType)?.label || "Невідомо";
+  const game = GAME_TYPES.find((g) => g.value === gameType)?.label || "Невідомо";
 
   return (
-    <div className="h-5/12 border-4 rounded-2xl p-6 flex flex-col justify-center items-center">
+    <div className="flex min-h-48 flex-col justify-center rounded-2xl border-4 p-4 text-center sm:min-h-56 sm:p-6">
       {result ? (
-        <>
-          <p>Виграш: {result?.win.toFixed(2)}</p>
-          <p>Прибуток: {result?.profit.toFixed(2)}</p>
+        <div className="space-y-2 break-words sm:space-y-3">
+          <p>Виграш: {result.win.toFixed(2)}</p>
+          <p>Прибуток: {result.profit.toFixed(2)}</p>
           <p>Гра: {game}</p>
-        </>
+        </div>
       ) : (
-        <p>Введіть дані для розрахунку</p>
+        <p className="break-words">Введіть дані для розрахунку</p>
       )}
     </div>
   );

@@ -23,13 +23,12 @@ export const BetForm = ({ formData, onChange, onSubmit, errors }: Props) => {
   return (
     <form
       onSubmit={onSubmit}
-      className="border-4 rounded-2xl p-6 flex flex-col justify-between"
+      className="flex flex-col gap-5 rounded-2xl border-4 p-4 text-left sm:p-6"
     >
-      {/* Сума ставки */}
       <div>
-        <Label className="mb-3">Сума ставки</Label>
+        <Label className="mb-2 sm:mb-3">Сума ставки</Label>
         <Input
-          className="mb-3"
+          className="mb-2 sm:mb-3"
           name="betAmount"
           type="number"
           value={formData.betAmount}
@@ -37,15 +36,14 @@ export const BetForm = ({ formData, onChange, onSubmit, errors }: Props) => {
         />
 
         {errors?.betAmount && (
-          <p className="text-red-500 text-sm mt-1">{errors.betAmount}</p>
+          <p className="mt-1 text-sm text-red-500">{errors.betAmount}</p>
         )}
       </div>
 
-      {/* Коефіцієнт */}
       <div>
-        <Label className="mb-3">Коефіцієнт</Label>
+        <Label className="mb-2 sm:mb-3">Коефіцієнт</Label>
         <Input
-          className="mb-3"
+          className="mb-2 sm:mb-3"
           name="coefficient"
           type="number"
           step="0.01"
@@ -54,13 +52,12 @@ export const BetForm = ({ formData, onChange, onSubmit, errors }: Props) => {
         />
 
         {errors?.coefficient && (
-          <p className="text-red-500 text-sm mt-1">{errors.coefficient}</p>
+          <p className="mt-1 text-sm text-red-500">{errors.coefficient}</p>
         )}
       </div>
 
-      {/* Тип гри */}
       <div>
-        <Label className="mb-3">Тип гри</Label>
+        <Label className="mb-2 sm:mb-3">Тип гри</Label>
 
         <Select
           required
@@ -81,10 +78,10 @@ export const BetForm = ({ formData, onChange, onSubmit, errors }: Props) => {
         </Select>
 
         {errors?.gameType && (
-          <p className="text-red-500 text-sm mt-1">{errors.gameType}</p>
+          <p className="mt-1 text-sm text-red-500">{errors.gameType}</p>
         )}
       </div>
-      <Button type="submit" className="mt-4">
+      <Button type="submit" className="mt-2 w-full sm:mt-4">
         Place Bet
       </Button>
     </form>

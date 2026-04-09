@@ -34,19 +34,22 @@ function App() {
   };
 
   return (
-    <main className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6">
-      <div className="space-y-6">
-        <BetForm
-          formData={formData}
-          onChange={handleChange}
-          onSubmit={handleSubmit}
-          errors={errors}
-        />
-        <BetResult result={result} gameType={formData.gameType} />
-      </div>
-      <div className="space-y-6">
-        <BetHistory history={history} onClear={clearHistory} />
-        <Chart history={history} />
+    <main className="w-full px-3 py-4 sm:px-4 sm:py-6 lg:px-6">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6">
+        <section className="space-y-4 lg:space-y-6">
+          <BetForm
+            formData={formData}
+            onChange={handleChange}
+            onSubmit={handleSubmit}
+            errors={errors}
+          />
+          <BetResult result={result} gameType={formData.gameType} />
+        </section>
+
+        <section className="space-y-4 lg:space-y-6">
+          <BetHistory history={history} onClear={clearHistory} />
+          <Chart history={history} />
+        </section>
       </div>
     </main>
   );

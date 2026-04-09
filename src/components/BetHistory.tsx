@@ -9,19 +9,23 @@ interface BetHistoryProps {
 
 export const BetHistory = ({ history, onClear }: BetHistoryProps) => {
   return (
-    <div className="min-h-5/12 border-4 rounded-2xl p-6 flex flex-col justify-center items-center">
+    <div className="flex min-h-48 flex-col rounded-2xl border-4 p-4 text-left sm:min-h-56 sm:p-6">
       {history.length > 0 ? (
         <>
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-semibold mr-6">Останні ставки</h3>
-            <Button onClick={onClear}>Очистити</Button>
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h3 className="text-lg font-semibold">Останні ставки</h3>
+            <Button onClick={onClear} className="w-full sm:w-auto">
+              Очистити
+            </Button>
           </div>
-          {history.map((bet) => (
-            <BetHistoryItem key={bet.id} bet={bet} />
-          ))}
+          <div className="space-y-2 mx-auto w-full xl:max-w-100">
+            {history.map((bet) => (
+              <BetHistoryItem key={bet.id} bet={bet} />
+            ))}
+          </div>
         </>
       ) : (
-        <p>Історія порожня</p>
+        <p className="my-auto text-center">Історія порожня</p>
       )}
     </div>
   );
