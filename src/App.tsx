@@ -11,6 +11,7 @@ import { useBetHistory } from "./hooks/useBetHistory";
 import { useBetCalculator } from "./hooks/useBetCalculator";
 import { Chart } from "./components/Chart";
 import { Label } from "./components/ui/label";
+import type { ThemeType } from "./types/ThemeType";
 
 const THEME_STORAGE_KEY = "betting-calculator-theme";
 
@@ -18,7 +19,7 @@ function App() {
   const { formData, errors, handleChange, validate } = useBetForm();
   const { history, addToHistory, clearHistory } = useBetHistory();
   const result = useBetCalculator(formData);
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
+  const [theme, setTheme] = useState<ThemeType>(() => {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
