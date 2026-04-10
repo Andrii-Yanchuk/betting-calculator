@@ -2,6 +2,8 @@
 
 Betting Calculator is a small React application for quickly estimating the outcome of a sports bet. The app lets users enter a stake amount, set odds, choose a game type, and instantly see the expected win and profit before saving the result to a short betting history.
 
+![Screenshot](https://github.com/Andrii-Yanchuk/betting-calculator/blob/feature/betting-calculator/src/assets/Screenshot%202026-04-09%20051751.png)
+
 ## What the app does
 
 - Calculates the total return and net profit from a bet.
