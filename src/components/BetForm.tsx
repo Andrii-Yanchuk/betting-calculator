@@ -6,7 +6,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./ui/select";
+} from "./ui/Select/index";
 import { Button } from "./ui/button";
 import { GAME_TYPES } from "../constants/gameTypes";
 import type { BetFormData } from "@/types/BetFormData";
