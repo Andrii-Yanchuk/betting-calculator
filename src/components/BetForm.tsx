@@ -31,6 +31,7 @@ export const BetForm = ({ formData, onChange, onSubmit, errors }: Props) => {
           className="mb-2 sm:mb-3"
           name="betAmount"
           type="number"
+          min={0}
           value={formData.betAmount}
           onChange={(e) => onChange("betAmount", e.target.value)}
         />
@@ -46,6 +47,7 @@ export const BetForm = ({ formData, onChange, onSubmit, errors }: Props) => {
           className="mb-2 sm:mb-3"
           name="coefficient"
           type="number"
+          min={1.01}
           step="0.01"
           value={formData.coefficient}
           onChange={(e) => onChange("coefficient", e.target.value)}
